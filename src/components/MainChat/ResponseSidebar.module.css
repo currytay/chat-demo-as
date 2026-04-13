@@ -1,0 +1,239 @@
+.sidebar {
+  flex-shrink: 0;
+  height: 100%;
+  overflow: visible;
+  position: relative;
+}
+
+.inner {
+  width: 356px;
+  height: 100%;
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Close button ------------------------------------------------- */
+
+.closeButton {
+  position: absolute;
+  top: 18px;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  z-index: 2;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.closeButton:hover {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Header ------------------------------------------------------- */
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.question {
+  margin: 0;
+  padding-left: 8px;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 8px;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 20px;
+  color: var(--color-text-tertiary);
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 1px dashed var(--color-border);
+  background: #fbfbfb;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 20px;
+  color: var(--color-text-tertiary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.sortButton:hover {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-secondary);
+}
+
+.sortButtonActive,
+.sortButtonActive:hover {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Persona list ------------------------------------------------- */
+
+.listWrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.list {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  padding-bottom: 24px;
+}
+
+.personaRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.personaRow:hover {
+  background-color: var(--color-bg-chip);
+}
+
+.personaHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.personaIdentity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.personaName {
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 20px;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chatIcon {
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.personaRow:hover .chatIcon {
+  opacity: 1;
+}
+
+.personaQuote {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 20px;
+  color: var(--color-text-tertiary);
+}
+
+/* ---- Gradients ---------------------------------------------------- */
+
+.gradientTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0px,
+    #fffffff0,
+    #ffffffb3,
+    #ffffff40,
+    #ffffff00 12px
+  );
+}
+
+.gradientBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    0deg,
+    #ffffff 0px,
+    #ffffff 4px,
+    #fffffff0,
+    #ffffffd9,
+    #ffffffb3,
+    #ffffff80,
+    #ffffff40,
+    #ffffff1a 22px,
+    #ffffff00 24px
+  );
+}

@@ -1,0 +1,51 @@
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--color-bg-page);
+}
+
+.container {
+  width: 100%;
+  max-width: 1384px;
+  height: min(854px, calc(100vh - 48px));
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.placeholder {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 24px;
+  color: var(--color-text-secondary);
+}
+
+.placeholderHint {
+  margin: 0;
+  max-width: 400px;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 20px;
+  color: var(--color-text-tertiary);
+}

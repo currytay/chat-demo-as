@@ -1,0 +1,415 @@
+/* ------------------------------------------------------------------ */
+/*  Page shell                                                         */
+/* ------------------------------------------------------------------ */
+
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--color-bg-page);
+}
+
+.container {
+  width: 100%;
+  max-width: 1384px;
+  height: min(854px, calc(100vh - 48px));
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Body splits into chatArea + optional sidebar (flex row). */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.chatArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollWrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-bg-surface);
+}
+
+/* Gradients */
+.gradientTop,
+.gradientBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gradientTop {
+  top: 0;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0px,
+    #ffffff 4px,
+    #fffffff0,
+    #ffffffd9,
+    #ffffffb3,
+    #ffffff80,
+    #ffffff40,
+    #ffffff1a 22px,
+    #ffffff00 24px
+  );
+}
+
+.gradientBottom {
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    #ffffff 0px,
+    #ffffff 4px,
+    #fffffff0,
+    #ffffffd9,
+    #ffffffb3,
+    #ffffff80,
+    #ffffff40,
+    #ffffff1a 22px,
+    #ffffff00 24px
+  );
+}
+
+.inputArea {
+  flex-shrink: 0;
+  padding: 0 24px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg-surface);
+}
+
+.footnote {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.footnote:hover {
+  color: var(--color-text-secondary);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Message list                                                       */
+/* ------------------------------------------------------------------ */
+
+.messageList {
+  width: 100%;
+  max-width: 672px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  User message                                                       */
+/* ------------------------------------------------------------------ */
+
+.userRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.userBubble {
+  max-width: 80%;
+  background: var(--color-bg-chip);
+  color: var(--color-text-primary);
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 24px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.userMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.userRow:hover .userMeta {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.userTimestamp {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-tertiary);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Assistant message                                                  */
+/* ------------------------------------------------------------------ */
+
+.assistantRow {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.assistantText {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: calc(24px + 1px);
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reasoning                                                          */
+/* ------------------------------------------------------------------ */
+
+.reasoningToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+  color: var(--color-text-tertiary);
+  width: fit-content;
+  padding: 0;
+  transition: color 200ms ease;
+}
+
+.reasoningToggle:hover {
+  color: var(--color-text-secondary);
+}
+
+.reasoningChevron {
+  transition: transform 140ms ease;
+}
+
+.reasoningToggleOpen .reasoningChevron {
+  transform: rotate(90deg);
+}
+
+.reasoningPanel {
+  width: 100%;
+}
+
+.reasoningInner {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.reasoningLine {
+  width: 2px;
+  background: #d4d4d4;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.reasoningDetail {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 450;
+  line-height: 20px;
+  color: var(--color-text-tertiary);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Actions — hover-only                                               */
+/* ------------------------------------------------------------------ */
+
+.actions {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.assistantRow:hover .actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.iconButton {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.iconButton:hover {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-secondary);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Source banner                                                      */
+/* ------------------------------------------------------------------ */
+
+.sourceBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 12px;
+  padding: 16px;
+  border: 2px solid var(--color-border);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+  background: #fbfbfb;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.sourceBanner:hover {
+  background-color: var(--color-bg-chip);
+}
+
+.sourceBannerLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+}
+
+.sourceBannerRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Generating / streaming area                                        */
+/* ------------------------------------------------------------------ */
+
+.generatingArea {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+}
+
+.streamingLabel {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+  color: var(--color-text-tertiary);
+}
+
+.streamingText {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: calc(24px + 1px);
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--color-text-tertiary);
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Scope buttons (people / @) in the input                            */
+/* ------------------------------------------------------------------ */
+
+.scopeButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.scopeButton:hover {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-secondary);
+}
+
+.scopeButtonDisabled {
+  cursor: not-allowed;
+}
+
+.scopeButtonDisabled:hover {
+  background-color: var(--color-bg-chip);
+}
+
+.scopeButtonActive,
+.scopeButtonActive:hover {
+  background-color: var(--color-bg-chip);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}

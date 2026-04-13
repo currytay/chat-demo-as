@@ -1,0 +1,99 @@
+.wrapper {
+  align-self: flex-start;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.reasoningToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+  color: var(--color-text-tertiary);
+  width: fit-content;
+  padding: 0;
+  transition: color 200ms ease;
+}
+
+.reasoningToggle:hover {
+  color: var(--color-text-secondary);
+}
+
+.reasoningChevron {
+  transition: transform 140ms ease;
+}
+
+.reasoningToggleOpen .reasoningChevron {
+  transform: rotate(90deg);
+}
+
+.reasoningPanel {
+  width: 100%;
+}
+
+.reasoningInner {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.reasoningLine {
+  width: 2px;
+  background: #d4d4d4;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.reasoningDetail {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 450;
+  line-height: 20px;
+  color: var(--color-text-tertiary);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.text {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 24px;
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+}
+
+.actions {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.wrapper:hover .actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.iconButton {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.iconButton:hover {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-secondary);
+}

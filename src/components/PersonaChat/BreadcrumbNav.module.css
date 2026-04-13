@@ -1,0 +1,129 @@
+.nav {
+  flex-shrink: 0;
+  height: 48px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: var(--color-bg-surface);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.crumb {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--color-text-tertiary);
+}
+
+.crumbButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease;
+  min-width: 0;
+}
+
+button.crumbButton:hover {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-primary);
+}
+
+.crumbCurrent {
+  color: var(--color-text-primary);
+}
+
+.crumbCurrent .crumbButton {
+  cursor: default;
+}
+
+.crumbText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320px;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-tertiary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.actionGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-text-primary);
+  background: transparent;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.iconButton:hover {
+  background-color: var(--color-bg-chip);
+}
+
+.iconButtonMuted {
+  color: var(--color-text-secondary);
+}
+
+.iconButtonMuted:hover {
+  color: var(--color-text-primary);
+}
+
+.iconButtonFilled {
+  background: transparent;
+}
+
+.iconButtonActive,
+.iconButtonActive:hover {
+  background-color: var(--color-bg-chip);
+  color: var(--color-text-primary);
+}
+
+.iconButtonDisabled {
+  cursor: not-allowed;
+}
+
+.divider {
+  width: 2px;
+  height: 28px;
+  background-color: var(--color-border);
+  border-radius: 1px;
+  flex-shrink: 0;
+  margin: 0 0.5rem;
+}

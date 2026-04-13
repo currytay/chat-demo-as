@@ -1,0 +1,33 @@
+.wrapper {
+  align-self: flex-start;
+  padding: 4px 0;
+}
+
+.text {
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+  color: var(--color-text-tertiary);
+  background: linear-gradient(
+    90deg,
+    var(--color-text-tertiary) 0%,
+    var(--color-text-tertiary) 40%,
+    #d4d4d4 50%,
+    var(--color-text-tertiary) 60%,
+    var(--color-text-tertiary) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
