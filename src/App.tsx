@@ -6,6 +6,7 @@ import MainChatPlaceholder from './components/MainChatPlaceholder/MainChatPlaceh
 import { chats as initialChats, DEFAULT_CHAT_ID, POLL_QUESTION, type ChatSummary } from './data/chats';
 import type { SidebarPersona } from './data/sidebarData';
 import type { Persona } from './data/persona';
+import { Analytics } from "@vercel/analytics/react"
 
 export default function App() {
   const [currentChatId, setCurrentChatId] = useState<string>(DEFAULT_CHAT_ID);
@@ -79,6 +80,7 @@ export default function App() {
 
   return (
     <TooltipProvider.Provider delayDuration={200} skipDelayDuration={100}>
+      <Analytics />
       {renderChat()}
     </TooltipProvider.Provider>
   );
