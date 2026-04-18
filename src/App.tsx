@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import * as TooltipProvider from '@radix-ui/react-tooltip';
+import { Analytics } from '@vercel/analytics/react';
 import PersonaChat from './components/PersonaChat/PersonaChat';
 import MainChat from './components/MainChat/MainChat';
 import MainChatPlaceholder from './components/MainChatPlaceholder/MainChatPlaceholder';
@@ -82,6 +83,7 @@ export default function App() {
     <TooltipProvider.Provider delayDuration={200} skipDelayDuration={100}>
       <Analytics />
       {renderChat()}
+      <Analytics />
     </TooltipProvider.Provider>
   );
 }
